@@ -64,7 +64,7 @@ export const YEARS = [
     year: '2026+',
     logoDir: 'brands',
     logoKey: 'the-edit-culture',
-    fallbackImg: 'public/years/2026.jpg',
+    fallbackImg: 'public/experience/the-edit-culture.jpg',
     key: 'MANIAZHAGU • Senior Visual Editor',
     lines: ['7+ Years Experience', 'The Edit Culture'],
     tags: ['7+ Years Craft', 'Commercial', 'AI Production'],
