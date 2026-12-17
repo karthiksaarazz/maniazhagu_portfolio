@@ -1,0 +1,469 @@
+/* ==========================================================================
+   Scene three — the time machine.
+   The room, floor mechanism, clock and timeline rail are drawn on a WebGL
+   canvas. The six year cards are DOM: each carries real text that has to stay
+   crisp and reachable, and they are positioned by JS from the same fitted
+   geometry the canvas draws with, so the layers cannot drift apart.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('../../public/fonts/bodonimoda-400.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+
+.chrono {
+  --amber: #D4AF37;
+  --ember: #F5C518;
+  --cream: #FFFFFF;
+
+  position: relative;
+  height: 240svh;              /* travel for the intro to breathe into */
+  background: #000000;
+  border-top: 1px solid rgba(212, 175, 55, .2);
+}
+
+.chrono__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+#chronoStage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* The figure's own canvas, stacked OVER the card deck: he stands in front of
+   the timeline with the cards passing behind his shoulders. Transparent, and
+   inert to the pointer so the cards underneath stay hoverable and clickable. */
+#chronoFront {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* --------------------------------------------------------------------------
+   Editorial furniture
+   -------------------------------------------------------------------------- */
+
+.chrono__title,
+.chrono__rail,
+.chrono__hint,
+.chrono__note {
+  position: absolute;
+  margin: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1.1s var(--ease-out), transform 1.2s var(--ease-out);
+}
+.chrono.is-live .chrono__title,
+.chrono.is-live .chrono__rail,
+.chrono.is-live .chrono__hint,
+.chrono.is-live .chrono__note { opacity: 1; transform: none; }
+.chrono.is-live .chrono__rail { transition-delay: .15s; }
+.chrono.is-live .chrono__hint { transition-delay: .25s; }
+.chrono.is-live .chrono__note { transition-delay: .3s; }
+
+.chrono__title {
+  left: clamp(18px, 3vw, 54px);
+  top: calc(var(--hdr-h, 68px) + clamp(14px, 2.6vh, 32px));
+  display: grid;
+  gap: .18em;
+  font-family: 'Bodoni Moda', 'Times New Roman', serif;
+  font-weight: 400;
+  font-size: clamp(15px, 1.75vw, 27px);
+  line-height: 1;
+  letter-spacing: .30em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.chrono__profile {
+  position: absolute;
+  left: clamp(18px, 3vw, 54px);
+  top: calc(var(--hdr-h, 68px) + clamp(96px, 15vh, 154px));
+  max-width: min(290px, 24vw);
+  margin: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1.1s var(--ease-out) .12s, transform 1.2s var(--ease-out) .12s;
+}
+.chrono.is-live .chrono__profile { opacity: 1; transform: none; }
+.chrono__profileTag {
+  margin: 0 0 6px;
+  font-family: var(--ui);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--ember);
+}
+.chrono__profileBio {
+  margin: 0;
+  font-family: var(--ui);
+  font-size: clamp(10px, .76vw, 12px);
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: .05em;
+  color: rgba(255, 255, 255, .8);
+}
+
+.chrono__rail {
+  left: clamp(18px, 3vw, 54px);
+  top: calc(var(--hdr-h, 68px) + clamp(210px, 31vh, 285px));
+  display: grid;
+  gap: .95em;
+  font-family: var(--ui);
+  font-size: clamp(7.5px, .62vw, 9.5px);
+  font-weight: 400;
+  letter-spacing: .38em;
+  text-transform: uppercase;
+  color: #9a9a9a;
+  line-height: 1;
+}
+.chrono__rail i,
+.chrono__hint i,
+.chrono__note i {
+  display: block;
+  width: 26px;
+  height: 1px;
+  background: #D4AF37;
+  margin: .5em 0;
+}
+
+.chrono__hint {
+  right: clamp(18px, 3vw, 54px);
+  top: calc(var(--hdr-h, 68px) + clamp(14px, 2.6vh, 32px));
+  text-align: right;
+  font-family: var(--ui);
+  font-size: clamp(7.5px, .62vw, 9.5px);
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: var(--ember);
+  line-height: 2;
+}
+.chrono__hint i { margin-left: auto; }
+
+.chrono__note {
+  font-family: var(--ui);
+  font-size: clamp(7.5px, .6vw, 9.5px);
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: #D4AF37;
+  line-height: 2.1;
+}
+.chrono__note--bl { left: clamp(18px, 3vw, 54px); bottom: clamp(20px, 5vh, 56px); }
+.chrono__note--br {
+  right: clamp(18px, 3vw, 54px);
+  bottom: clamp(20px, 5vh, 56px);
+  text-align: right;
+}
+.chrono__note--br i { margin-left: auto; }
+
+/* --------------------------------------------------------------------------
+   The deck of years
+   -------------------------------------------------------------------------- */
+
+.chrono__deck {
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+  pointer-events: none;
+}
+
+/* The big year numeral on the rail. Styled as the reference sets them: bold
+   condensed warm-cream figures with a CONTROLLED glow — generous blur radii
+   read as a white pill from a distance, which is exactly what must not
+   happen. No background, no box; it is lettering standing in the room. */
+.yr-tag {
+  position: absolute;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: default;
+  white-space: nowrap;
+  transform: translate(-16%, -128%) scale(calc(.88 + .12 * var(--near, 0)));
+  transform-origin: 0 100%;
+  font-family: var(--ui);
+  font-weight: 600;
+  letter-spacing: .035em;
+  line-height: 1;
+  color: color-mix(in srgb, #F5C518 calc(58% + 42% * var(--near, 0)), #8C6D23);
+  opacity: calc(var(--in, 0) * (.72 + .28 * var(--near, 0)));
+  text-shadow:
+    0 0 6px rgba(212, 175, 55, calc(.25 + .22 * var(--near, 0))),
+    0 0 18px rgba(245, 197, 24, calc(.14 + .28 * var(--near, 0)));
+  transition: color .5s ease, text-shadow .5s ease;
+  will-change: transform, opacity;
+}
+.yr-tag.is-active {
+  color: #FFFFFF;
+  text-shadow:
+    0 0 6px rgba(245, 197, 24, .58),
+    0 0 18px rgba(212, 175, 55, .55),
+    0 0 42px rgba(212, 175, 55, .36);
+}
+
+.yr {
+  position: absolute;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  z-index: 2;
+
+  /* The card hangs BELOW its node on the rail, leans with the rail's tangent,
+     and lifts toward the viewer as it becomes the active year. */
+  transform:
+    translate(-50%, -30%)
+    translateZ(calc(var(--near, 0) * 46px))
+    translateY(calc((1 - var(--in, 0)) * 26px))
+    rotate(var(--tilt, 0deg))
+    scale(calc(.94 + .06 * var(--near, 0)));
+  opacity: var(--in, 0);
+  will-change: transform, opacity;
+  transition: transform .42s var(--ease-out), filter .45s ease;
+}
+
+.yr:hover,
+.yr:focus-visible,
+.yr.is-expanded {
+  z-index: 24;
+  transform:
+    translate(-50%, -30%)
+    translateZ(72px)
+    rotate(0deg)
+    scale(1.16);
+}
+
+.yr__frame {
+  position: relative;
+  display: block;
+  padding: 7px;
+  border-radius: 10px;
+  background:
+    linear-gradient(160deg, rgba(16, 16, 16, .95), rgba(0, 0, 0, .98));
+  border: 1px solid rgba(212, 175, 55, calc(.18 + .52 * var(--near, 0)));
+  box-shadow:
+    0 18px 46px -18px rgba(0, 0, 0, .94),
+    0 0 calc(6px + 42px * var(--near, 0))
+      rgba(212, 175, 55, calc(.06 + .32 * var(--near, 0))),
+    inset 0 1px 0 rgba(245, 197, 24, .1);
+  transition: border-color .38s ease, box-shadow .38s ease, background .38s ease;
+}
+.yr.is-active .yr__frame {
+  border-color: rgba(212, 175, 55, .92);
+  background: linear-gradient(160deg, rgba(22, 19, 10, .96), rgba(4, 4, 4, .98));
+}
+.yr:hover .yr__frame,
+.yr:focus-visible .yr__frame,
+.yr.is-expanded .yr__frame {
+  border-color: #F5C518;
+  background: linear-gradient(160deg, #171409, #050505);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, .96),
+    0 0 36px rgba(245, 197, 24, .34),
+    inset 0 1px 0 rgba(245, 197, 24, .28);
+}
+
+.yr__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 5px;
+  border-radius: 6px;
+  filter:
+    saturate(calc(.78 + .28 * var(--near, 0)))
+    brightness(calc(.86 + .16 * var(--near, 0)))
+    contrast(1.04);
+  transition: filter .4s ease;
+}
+.yr:hover .yr__img,
+.yr.is-expanded .yr__img {
+  filter: saturate(1.08) brightness(1.02) contrast(1.05);
+}
+
+.yr__body {
+  display: block;
+  padding: 9px 4px 3px;
+}
+.yr__year {
+  display: block;
+  font-family: var(--ui);
+  font-weight: 300;
+  font-size: clamp(13px, 1.15vw, 19px);
+  letter-spacing: .04em;
+  line-height: 1;
+  color: color-mix(in srgb, #b8b8b8 calc(100% - 65% * var(--near, 0)), #FFFFFF);
+}
+.yr__key {
+  display: block;
+  margin-top: .5em;
+  font-family: var(--ui);
+  font-weight: 600;
+  font-size: clamp(7.5px, .62vw, 9.5px);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, #9a9a9a calc(100% - 80% * var(--near, 0)), #F5C518);
+}
+.yr__lines {
+  display: grid;
+  gap: .18em;
+  margin-top: .5em;
+}
+.yr__lines i {
+  font-style: normal;
+  font-family: var(--ui);
+  font-size: clamp(7px, .56vw, 8.6px);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #9a9a9a;
+  transition: color .4s ease;
+}
+.yr.is-active .yr__lines i { color: #FFFFFF; }
+
+/* Hover / Tap Elaborate Expansion Drawer inside Card */
+.yr__expand {
+  display: block;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-top: 0;
+  transition: max-height .42s var(--ease-out), opacity .32s ease, margin-top .32s ease;
+}
+.yr:hover .yr__expand,
+.yr:focus-visible .yr__expand,
+.yr.is-expanded .yr__expand {
+  max-height: 220px;
+  opacity: 1;
+  margin-top: 8px;
+}
+.yr__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.yr__tags b {
+  font-weight: 500;
+  font-size: 7.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #F5C518;
+  border: 1px solid rgba(212, 175, 55, .42);
+  background: rgba(212, 175, 55, .1);
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+.yr__desc {
+  display: block;
+  font-family: var(--ui);
+  font-size: 9.5px;
+  font-weight: 300;
+  line-height: 1.45;
+  letter-spacing: .02em;
+  color: rgba(255, 255, 255, .88);
+}
+
+.yr__go {
+  position: absolute;
+  right: 12px;
+  bottom: 11px;
+  width: 15px;
+  height: 15px;
+  color: #F5C518;
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  transition: opacity .4s ease, transform .5s var(--ease-out);
+}
+.yr.is-active .yr__go { opacity: .95; transform: none; }
+
+.yr:focus-visible .yr__frame { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+/* --------------------------------------------------------------------------
+   Portrait — the timeline becomes a vertical descent rather than a squeezed arc
+   -------------------------------------------------------------------------- */
+
+/* On a phone the deck holds ONE card at a time: six stacked cards in a tall
+   frame would be a pile, so the vertical year rail becomes the control and the
+   active card holds the stage beside it. */
+.chrono.is-portrait .chrono__deck { perspective: none; }
+.chrono.is-portrait .yr {
+  transform:
+    translate(-50%, -50%)
+    translateY(calc((1 - var(--near, 0)) * 22px))
+    scale(calc(.94 + .06 * var(--near, 0)));
+  /* only the active card is visible and hittable */
+  opacity: calc(var(--in, 0) * max(0, var(--near, 0) * 3 - 2));
+  pointer-events: none;
+  transition: opacity .45s ease, transform .55s var(--ease-out);
+}
+.chrono.is-portrait .yr.is-active { pointer-events: auto; }
+.chrono.is-portrait .yr__lines { display: grid; }
+
+/* the year numerals become the tap targets */
+.chrono.is-portrait .yr-tag {
+  transform: translate(-50%, -50%) scale(calc(.9 + .18 * var(--near, 0)));
+  padding: 10px 14px;
+  margin: -10px -14px;
+  pointer-events: auto;
+  cursor: pointer;
+  opacity: calc(var(--in, 0) * (.42 + .58 * var(--near, 0)));
+}
+.chrono.is-portrait .chrono__hint { top: auto; bottom: clamp(18px, 4vh, 44px); }
+
+.chrono.is-portrait .yr:hover,
+.chrono.is-portrait .yr.is-expanded {
+  transform: translate(-50%, -50%) scale(1.04);
+}
+.chrono.is-portrait .chrono__profile { display: none; }
+@media (max-width: 760px) {
+  .chrono { height: 200svh; }
+  .chrono__rail { display: none; }
+  .chrono__profile { display: none; }
+  .chrono__note--bl { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chrono__title, .chrono__rail, .chrono__hint, .chrono__note,
+  .yr, .yr__frame, .yr__img { transition-duration: .01ms !important; }
+}
+
+/* Full-bleed experience logos without white frame */
+#chronoDeck figure,
+#chronoDeck [class*="thumb"],
+#chronoDeck [class*="media"],
+#chronoDeck [class*="img"],
+#chronoDeck [class*="shot"] {
+  background: #0a0a0a !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+#chronoDeck img {
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: #0a0a0a !important;
+  object-fit: cover !important;
+  display: block !important;
+}

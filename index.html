@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MANIAZHAGU — Senior Visual Editor · 7+ Years Experience</title>
+<meta name="description" content="Portfolio of MANIAZHAGU — Senior Visual Editor with 7+ years of experience in long-form &amp; short-form visual storytelling, AI-driven video production, and post-production.">
+<meta name="theme-color" content="#000000">
+
+<link rel="preload" href="public/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="public/fonts/oswald-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="public/fonts/oswald-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/styles/app.css">
+<link rel="stylesheet" href="src/styles/chrono.css">
+<link rel="stylesheet" href="src/styles/universe.css">
+<link rel="stylesheet" href="src/styles/finale.css">
+</head>
+<body>
+
+<h1 class="sr-only">MANIAZHAGU — Senior Visual Editor, 7+ Years Experience.</h1>
+
+<!-- ========================================================================
+     FIXED HEADER — 5 Strict Navigation Sections
+     ======================================================================== -->
+<header class="hdr" id="hdr">
+  <svg class="hdr__rule" id="hdrRule" aria-hidden="true" preserveAspectRatio="none">
+    <polyline id="hdrRulePath" fill="none" stroke="currentColor" stroke-width="1.25"
+              vector-effect="non-scaling-stroke"/>
+  </svg>
+
+  <a class="hdr__mark" href="#home" data-target="home" aria-label="Maniazhagu, home">
+    <span class="mark-word">MANIAZHAGU</span>
+  </a>
+
+  <span class="hdr__div" aria-hidden="true"></span>
+
+  <p class="hdr__roles">
+    <span>Senior</span><span>Visual</span><span>Editor</span>
+  </p>
+
+  <nav class="hdr__nav" aria-label="Primary">
+    <ul>
+      <li><a href="#home" class="is-active" data-nav data-target="home">Home</a></li>
+      <li><a href="#about" data-nav data-target="about">About</a></li>
+      <li><a href="#tools" data-nav data-target="tools">Tools</a></li>
+      <li><a href="#showreels" data-nav data-target="showreels">Showreels</a></li>
+      <li><a href="#contact" data-nav data-target="contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <button type="button" class="hdr__sound" id="oomToggle" aria-label="Toggle background Oom sound" title="Background Oom Sound">ॐ ON</button>
+  <div class="hdr__meta">
+    <span class="hdr__metaLabel">The Edit Culture</span>
+    <span class="hdr__pips gta-stars" aria-label="5 Stars"><svg width="12" height="12" viewBox="0 0 24 24" fill="#D4AF37" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="12" height="12" viewBox="0 0 24 24" fill="#D4AF37" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="12" height="12" viewBox="0 0 24 24" fill="#D4AF37" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="12" height="12" viewBox="0 0 24 24" fill="#D4AF37" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="12" height="12" viewBox="0 0 24 24" fill="#D4AF37" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+  </div>
+
+  <button class="hdr__burger" id="burger" aria-expanded="false" aria-controls="menu">
+    <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    <span class="sr-only">Menu</span>
+  </button>
+</header>
+
+<!-- MOBILE EXPANDED MENU -->
+<nav class="menu" id="menu" aria-label="Primary, expanded" hidden>
+  <ul>
+    <li><a href="#home" class="is-active" data-nav data-target="home">Home</a></li>
+    <li><a href="#about" data-nav data-target="about">About</a></li>
+    <li><a href="#tools" data-nav data-target="tools">Tools</a></li>
+    <li><a href="#showreels" data-nav data-target="showreels">Showreels</a></li>
+    <li><a href="#contact" data-nav data-target="contact">Contact</a></li>
+  </ul>
+  <p class="menu__tag">••• WELCOME TO MY CABIN •••</p>
+</nav>
+
+<main class="flow">
+
+  <!-- ======================================================================
+       PAGE 01 — HOME: Real <video> + <canvas> Frame-by-Frame Scrubber
+       ====================================================================== -->
+<section class="home-hero" id="home" aria-label="Hero Showcase">
+    <div class="hero-stage" id="heroStage">
+      <video id="heroVideo" class="hero-video-src" preload="auto" muted playsinline aria-hidden="true">
+        <source src="public/media/hero.mp4" type="video/mp4">
+      </video>
+      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+      <!-- Side Callouts (Reveal on Scroll) -->
+      <div class="hero-side hero-side--left" id="heroSideLeft">
+        <span class="hero-side__kicker">CRAFT &amp; DIRECTION</span>
+        <p class="hero-side__title">SENIOR<br>VISUAL EDITOR</p>
+      </div>
+
+      <div class="hero-side hero-side--right" id="heroSideRight">
+        <span class="hero-side__kicker">INDUSTRY TRACK</span>
+        <p class="hero-side__title">7+ YEARS<br>EXPERIENCE</p>
+      </div>
+
+      <!-- Bottom Stack: Uploaded MANIAZHAGU Logo + WELCOME TO MY CABIN -->
+      <div class="hero-bottom" id="heroBottom">
+        <div class="hero-brand-wrap" id="heroBrandWrap">
+          <img src="public/tex/text.jpg" alt="MANIAZHAGU" class="hero-brand-img"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <span class="hero-brand-fallback">MANIAZHAGU</span>
+        </div>
+
+        <p class="cabin-pill" id="cabinPill">
+          <b class="cabin-pill__dots">•••</b>
+          <span>WELCOME TO MY CABIN</span>
+          <b class="cabin-pill__dots">•••</b>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PAGE 02 — ABOUT: Chronology / 3D Clock & Hover-Expand Experience Cards
+       ====================================================================== -->
+  <section class="chrono" id="about" aria-labelledby="chronoTitle">
+    <div class="chrono__pin">
+      <canvas id="chronoStage" aria-hidden="true"></canvas>
+
+      <h2 class="chrono__title" id="chronoTitle">
+        <span>A</span><span>Journey</span><span>Through</span><span>Time</span>
+      </h2>
+
+
+      <p class="chrono__rail" aria-hidden="true">
+        <i></i>
+        <span>2017&ndash;2019 SLCS</span>
+        <span>2019&ndash;2021 Madras Central</span>
+        <span>2021&ndash;2022 Star Vijay</span>
+        <span>2022&ndash;2024 Welcome</span>
+        <span>2024&ndash;2026 Isha</span>
+        <span>2026+ Edit Culture</span>
+        <i></i>
+      </p>
+
+      <p class="chrono__hint" aria-hidden="true">
+        Move<br>to travel<br>through time<i></i>
+      </p>
+      <p class="chrono__note chrono__note--bl" aria-hidden="true">
+        7+ Years<br>Visual Editing<br>Craft &amp; Rhythm
+      </p>
+      <p class="chrono__note chrono__note--br" aria-hidden="true">
+        Hover card<br>to inspect<br>milestone<i></i>
+      </p>
+
+      <div class="chrono__deck" id="chronoDeck"></div>
+      <canvas id="chronoFront" aria-hidden="true"></canvas>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PAGE 03 — TOOLS: Interactive 3D Creative Universe (15 Original-Color Cubes)
+       ====================================================================== -->
+  <section class="universe" id="tools" aria-labelledby="uniTitle">
+    <canvas id="universeStage" aria-hidden="true"></canvas>
+
+    <header class="universe__title" id="uniTitle">
+      <p class="universe__over">03 &bull; Creative Universe</p>
+      <h2 class="universe__name">Tools &amp; Craft</h2>
+      <p class="universe__sub">Click any 3D tool card to inspect Maniazhagu&rsquo;s workflow</p>
+    </header>
+
+    <div class="universe__veil" id="uniVeil" aria-hidden="true"></div>
+
+    <!-- Quick-Access Pill Bar (Keyboard & Mobile Friendly) -->
+    <div class="tool-dock" id="toolDock" role="toolbar" aria-label="Tool Workflow Selector"></div>
+
+    <!-- Glassmorphic Tool Detail Drawer / Popover -->
+    <aside class="tool-drawer" id="toolDrawer" aria-hidden="true" aria-labelledby="toolDrawerTitle">
+      <div class="tool-drawer__accent" id="toolDrawerAccent"></div>
+      <button type="button" class="tool-drawer__close" id="toolDrawerClose" aria-label="Close tool details">&times;</button>
+      <p class="tool-drawer__cat" id="toolDrawerCat">Category</p>
+      <div class="tool-drawer__head">
+        <span class="tool-drawer__badge" id="toolDrawerBadge">Pr</span>
+        <h3 class="tool-drawer__title" id="toolDrawerTitle">Tool Name</h3>
+      </div>
+      <p class="tool-drawer__desc" id="toolDrawerDesc"></p>
+      <ul class="tool-drawer__uses" id="toolDrawerUses"></ul>
+    </aside>
+  </section>
+
+  <!-- ======================================================================
+       PAGE 04 — SHOWREELS: Pure Video Streaming Showcase (5 YT + 11 IG)
+       ====================================================================== -->
+  <section class="journal" id="showreels" aria-labelledby="showreelsTitle">
+    <div class="journal__head">
+      <div>
+        <p class="journal__over">04 &bull; Showreels &amp; Edits</p>
+        <h2 class="journal__title" id="showreelsTitle">Visual Stories &amp; Edits</h2>
+      </div>
+      <p class="journal__sub">Click any widescreen film or vertical reel to stream in cinema view.</p>
+    </div>
+
+    <!-- 5 WIDESCREEN YOUTUBE EDITS -->
+    <div class="journal__group">
+      <h3 class="journal__subhead">Widescreen YouTube Edits &bull; 16:9</h3>
+      <div class="journal__grid journal__grid--landscape">
+        <button type="button" class="j-card" data-platform="youtube" data-id="F98LpN53RB8" data-title="Maaya Nadhi | Madras Central">
+          <div class="j-card__thumb">
+            <img src="https://i.ytimg.com/vi/F98LpN53RB8/hqdefault.jpg" alt="Widescreen Edit 01" loading="lazy">
+            <div class="j-card__play"><span>&#9654;</span></div>
+          </div>
+          <div class="j-card__body">
+            <p class="j-card__tag">YouTube &bull; 16:9</p>
+            <h4 class="j-card__title">Maaya Nadhi | Madras Central</h4>
+          </div>
+        </button>
+
+        <button type="button" class="j-card" data-platform="youtube" data-id="z-vsmn17i9k" data-title="Pandian Stores | 25th to 26th September 2020 - Promo">
+          <div class="j-card__thumb">
+            <img src="https://i.ytimg.com/vi/z-vsmn17i9k/hqdefault.jpg" alt="Widescreen Edit 02" loading="lazy">
+            <div class="j-card__play"><span>&#9654;</span></div>
+          </div>
+          <div class="j-card__body">
+            <p class="j-card__tag">YouTube &bull; 16:9</p>
+            <h4 class="j-card__title">Pandian Stores | 25th to 26th September 2020 - Promo</h4>
+          </div>
+        </button>
+
+        <button type="button" class="j-card" data-platform="youtube" data-id="NV6K85gRhGU" data-title="7 Things That Will Bring Out The Best In You - Sadhanapada">
+          <div class="j-card__thumb">
+            <img src="https://i.ytimg.com/vi/NV6K85gRhGU/hqdefault.jpg" alt="Widescreen Edit 03" loading="lazy">
+            <div class="j-card__play"><span>&#9654;</span></div>
+          </div>
+          <div class="j-card__body">
+            <p class="j-card__tag">YouTube &bull; 16:9</p>
+            <h4 class="j-card__title">7 Things That Will Bring Out The Best In You - Sadhanapada</h4>
+          </div>
+        </button>
+
+        <button type="button" class="j-card" data-platform="youtube" data-id="doMYDM6l4Iw" data-title="Life in Sadhanapada: The Truth Nobody Tells You">
+          <div class="j-card__thumb">
+            <img src="https://i.ytimg.com/vi/doMYDM6l4Iw/hqdefault.jpg" alt="Widescreen Edit 04" loading="lazy">
+            <div class="j-card__play"><span>&#9654;</span></div>
+          </div>
+          <div class="j-card__body">
+            <p class="j-card__tag">YouTube &bull; 16:9</p>
+            <h4 class="j-card__title">Life in Sadhanapada: The Truth Nobody Tells You</h4>
+          </div>
+        </button>
+
+        <button type="button" class="j-card" data-platform="youtube" data-id="zR2UebjFlb0" data-title="Mommitude | An Untold Story | Madras Central">
+          <div class="j-card__thumb">
+            <img src="https://i.ytimg.com/vi/zR2UebjFlb0/hqdefault.jpg" alt="Widescreen Edit 05" loading="lazy">
+            <div class="j-card__play"><span>&#9654;</span></div>
+          </div>
+          <div class="j-card__body">
+            <p class="j-card__tag">YouTube &bull; 16:9</p>
+            <h4 class="j-card__title">Mommitude | An Untold Story | Madras Central</h4>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- 13 VERTICAL INSTAGRAM REELS (01 to 13) -->
+    <div class="journal__group journal__group--reels">
+      <h3 class="journal__subhead">Vertical Instagram Reels &bull; 9:16</h3>
+      <div class="journal__grid journal__grid--portrait">
+        <button type="button" class="j-card j-card--portrait" data-platform="instagram" data-id="DfXDzAyyfOP" data-title="Wedding naa Paramparaa nu yen solrom nu theriyumaa? — @paramparaadhotis">
+          <div class="j-card__thumb j-card__thumb--ig">
+            <img src="public/reel/1.jpeg" alt="Vertical Reel 01" loading="lazy">
+            <span class="j-card__igNum">01</span>
+            <span class="j-card__igBadge">IG REEL</span>
+            <div class="j-card__play"><span>&#9654;</span></div>
+          </div>
+          <div class="j-card__body">
+            <p class="j-card__tag">Instagram &bull; 9:16</p>
+            <h4 class="j-card__title">Wedding naa Paramparaa nu yen solrom nu theriyumaa? — @paramparaadhotis</h4>
+          </div>
+        </button>
+
+        <button type="button" class="j-card j-card--portrait" data-platform="instagram" data-id="Dgg3JcKBksM" data-title="A new chapter. A new destination. A legacy that continues! — @paramparaasignature">
+          <div class="j-card__thumb j-card__thumb--ig">
+            <img src="public/reel/2.jpeg" alt="Vertical Reel 02" loading="lazy">
+            <span class="j-card__igNum">02</span>
+            <span class="j-card__igBadge">IG REEL</span>
+            <div class="j-card__play"><span>&#9654;</span></div>
+          </div>
+          <div class="j-card__body">
+            <p class="j-card__tag">Instagram &bull; 9:16</p>
+            <h4 class="j-card__title">A new chapter. A new destination. A legacy that continues! — @paramparaasignature</h4>
+          </div>
+        </button>
+
+        <button type="button" class="j-card j-card--portrait" data-platform="instagram" data-id="DbzrBFXyjYq" data-title="Noticing the transitions? Notice the colours instead! — @paramparaadhotis">
+          <div class="j-card__thumb j-card__thumb--ig">
+            <img src="public/reel/3.jpeg" alt="Vertical Reel 03" loading="lazy">
+            <span class="j-card__igNum">03</span>
+            <span class="j-card__igBadge">IG REEL</span>
+            <div class="j-card__play"><span>&#9654;</span></div>
+          </div>
+          <div class="j-card__body">
+            <p class="j-card__tag">Instagram &bull; 9:16</p>
+            <h4 class="j-card__title">Noticing the transitions? Notice the colours instead! — @paramparaadhotis</h4>
+          </div>
+        </button>
+
+        <button type="button" class="j-card j-card--portrait" data-platform="instagram" data-id="Dgb1oTygYXv" data-title="கிராமோத்சவம் 2026 — @ishatamil_official">
+          <div class="j-card__thumb j-card__thumb--ig">
+            <img src="public/reel/4.jpeg" alt="Vertical Reel 04" loading="lazy">
+            <span class="j-card__igNum">04</span>
+            <span class="j-card__igBadge">IG REEL</span>
+            <div class="j-card__play"><span>&#9654;</span></div>
+          </div>
+          <div class="j-card__body">
+            <p class="j-card__tag">Instagram &bull; 9:16</p>
+            <h4 class="j-card__title">கிராமோத்சவம் 2026 — @ishatamil_official</h4>
+          </div>
+        </button>
+
+        <button type="button" class="j-card j-card--portrait" data-platform="instagram" data-id="Df_akxRgFX0" data-title="ஈஷா யோக மையம் - கோவை — @ishatamil_official">
+          <div class="j-card__thumb j-card__thumb--ig">
+            <img src="public/reel/5.jpeg" alt="Vertical Reel 05" loading="lazy">
+            <span class="j-card__igNum">05</span>
+            <span class="j-card__igBadge">IG REEL</span>
+            <div class="j-card__play"><span>&#9654;</span></div>
+          </div>
+          <div class="j-card__body">
+            <p class="j-card__tag">Instagram &bull; 9:16</p>
+            <h4 class="j-card__title">ஈஷா யோக மையம் - கோவை — @ishatamil_official</h4>
+          </div>
+        </button>
+
+        <button type="button" class="j-card j-card--portrait" data-platform="instagram" data-id="DUy_8uKDtrV" data-title="அர்ச்சனா சண்டோக் &amp; சத்குரு - மகாசிவராத்திரி — @ishatamil_official">
+          <div class="j-card__thumb j-card__thumb--ig">
+            <img src="public/reel/6.jpeg" alt="Vertical Reel 06" loading="lazy">
+            <span class="j-card__igNum">06</span>
+            <span class="j-card__igBadge">IG REEL</span>
+            <div class="j-card__play"><span>&#9654;</span></div>
+          </div>
+          <div class="j-card__body">
+            <p class="j-card__tag">Instagram &bull; 9:16</p>
+            <h4 class="j-card__title">அர்ச்சனா சண்டோக் &amp; சத்குரு - மகாசிவராத்திரி — @ishatamil_official</h4>
+          </div>
+        </button>
+
+        <button type="button" class="j-card j-card--portrait" data-platform="instagram" data-id="DUysq-uFGUV" data-title="அருளின் தீவிரம் - மகா சிவராத்திரியின் உச்சம் — @ishatamil_official">
+          <div class="j-card__thumb j-card__thumb--ig">
+            <img src="public/reel/7.jpeg" alt="Vertical Reel 07" loading="lazy">
+            <span class="j-card__igNum">07</span>
+            <span class="j-card__igBadge">IG REEL</span>
+            <div class="j-card__play"><span>&#9654;</span></div>
+          </div>
+          <div class="j-card__body">
+            <p class="j-card__tag">Instagram &bull; 9:16</p>
+            <h4 class="j-card__title">அருளின் தீவிரம் - மகா சிவராத்திரியின் உச்சம் — @ishatamil_official</h4>
+          </div>
+        </button>
+
+        <button type="button" class="j-card j-card--portrait" data-platform="instagram" data-id="DUvIuvbDQtt" data-title="மஹாசிவராத்திரி 2026 நேரலை — @ishatamil_official">
+          <div class="j-card__thumb j-card__thumb--ig">
+            <img src="public/reel/8.jpeg" alt="Vertical Reel 08" loading="lazy">
+            <span class="j-card__igNum">08</span>
+            <span class="j-card__igBadge">IG REEL</span>
+            <div class="j-card__play"><span>&#9654;</span></div>
+          </div>
+          <div class="j-card__body">
+            <p class="j-card__tag">Instagram &bull; 9:16</p>
+            <h4 class="j-card__title">மஹாசிவராத்திரி 2026 நேரலை — @ishatamil_official</h4>
+          </div>
+        </button>
+
+        <button type="button" class="j-card j-card--portrait" data-platform="instagram" data-id="DbBKeYUTfTR" data-title="Just GOD Things Bro ✨ கருப்பா 🔥 — @mr_fitness_s_k">
+          <div class="j-card__thumb j-card__thumb--ig">
+            <img src="public/reel/9.jpeg" alt="Vertical Reel 09" loading="lazy">
+            <span class="j-card__igNum">09</span>
+            <span class="j-card__igBadge">IG REEL</span>
+            <div class="j-card__play"><span>&#9654;</span></div>
+          </div>
+          <div class="j-card__body">
+            <p class="j-card__tag">Instagram &bull; 9:16</p>
+            <h4 class="j-card__title">Just GOD Things Bro ✨ கருப்பா 🔥 — @mr_fitness_s_k</h4>
+          </div>
+        </button>
+
+        <button type="button" class="j-card j-card--portrait" data-platform="instagram" data-id="DgPJNvIPe49" data-title="Some stories are not just captured… they’re felt — @the__edit.culture">
+          <div class="j-card__thumb j-card__thumb--ig">
+            <img src="public/reel/10.jpeg" alt="Vertical Reel 10" loading="lazy">
+            <span class="j-card__igNum">10</span>
+            <span class="j-card__igBadge">IG REEL</span>
+            <div class="j-card__play"><span>&#9654;</span></div>
+          </div>
+          <div class="j-card__body">
+            <p class="j-card__tag">Instagram &bull; 9:16</p>
+            <h4 class="j-card__title">Some stories are not just captured… they’re felt — @the__edit.culture</h4>
+          </div>
+        </button>
+
+        <button type="button" class="j-card j-card--portrait" data-platform="instagram" data-id="DgQB8cQsqbo" data-title="🔱 சிவம் | SIVAM — EPISODE 1 — @the__edit.culture">
+          <div class="j-card__thumb j-card__thumb--ig">
+            <img src="public/reel/11.jpeg" alt="Vertical Reel 11" loading="lazy">
+            <span class="j-card__igNum">11</span>
+            <span class="j-card__igBadge">IG REEL</span>
+            <div class="j-card__play"><span>&#9654;</span></div>
+          </div>
+          <div class="j-card__body">
+            <p class="j-card__tag">Instagram &bull; 9:16</p>
+            <h4 class="j-card__title">🔱 சிவம் | SIVAM — EPISODE 1 — @the__edit.culture</h4>
+          </div>
+        </button>
+
+        <button type="button" class="j-card j-card--portrait" data-platform="instagram" data-id="DgSuX-2h8Cn" data-title="🔱 SIVAM | EPISODE 2
+
+ஒரு பயணம் தொடங்கிவிட்டது…
+ஆனால் அந்தப் பயணம் அவனை எங்கே கொண்டு செல்லப் போகிறது? 
+
+சில கேள்விகளுக்கு பதில் கிடைக்காது…
+அந்தப் பதிலைத் தேடும் பயணமே நம்ம வாழ்க்கையை மாற்றிவிடும்.
+
+🎬 SIVAM – EPISODE 2
+An Original Drama by EDIT CULTURE
+
+இந்தப் பயணத்தில் எங்களுடன் இணைந்திருங்கள். ❤️
+
+Watch till the end.
+Support our journey. Share it with someone who loves meaningful stories.
+
+#Sivam #SivamEpisode2  #videoediting #SpiritualJourney">
+          <div class="j-card__thumb j-card__thumb--ig">
+            <img src="public/reel/12.jpeg" alt="Vertical Reel 12" loading="lazy">
+            <span class="j-card__igNum">12</span>
+            <span class="j-card__igBadge">IG REEL</span>
+            <div class="j-card__play"><span>&#9654;</span></div>
+          </div>
+          <div class="j-card__body">
+            <p class="j-card__tag">Instagram &bull; 9:16</p>
+            <h4 class="j-card__title">🔱 SIVAM | EPISODE 2
+
+ஒரு பயணம் தொடங்கிவிட்டது…
+ஆனால் அந்தப் பயணம் அவனை எங்கே கொண்டு செல்லப் போகிறது? 
+
+சில கேள்விகளுக்கு பதில் கிடைக்காது…
+அந்தப் பதிலைத் தேடும் பயணமே நம்ம வாழ்க்கையை மாற்றிவிடும்.
+
+🎬 SIVAM – EPISODE 2
+An Original Drama by EDIT CULTURE
+
+இந்தப் பயணத்தில் எங்களுடன் இணைந்திருங்கள். ❤️
+
+Watch till the end.
+Support our journey. Share it with someone who loves meaningful stories.
+
+#Sivam #SivamEpisode2  #videoediting #SpiritualJourney</h4>
+          </div>
+        </button>
+
+        <button type="button" class="j-card j-card--portrait" data-platform="instagram" data-id="Dgm-UF6Py75" data-title="🔱 சிவம் | SIVAM — EPISODE 3
+
+ஒரு கனவுக்காகத் தொடங்கிய பயணம்…
+இப்போது எதிர்பாராத தடையைச் சந்திக்கிறது! 🏔️
+
+மலைப்பாதையில் ஒரு சவால்…
+மூடுபனிக்குள் மறைந்திருக்கும் ஒரு பயணம்…
+அடுத்து என்ன நடக்கப்போகிறது?
+
+சில பயணங்கள் நம்மை இலக்கை நோக்கி அழைத்துச் செல்லும்…
+சில பயணங்கள் நம்மை நாமே உணரச் செய்யும். 🕉️
+
+🎬 SIVAM – EPISODE 3
+An Original Spiritual Drama by EDIT CULTURE
+
+இந்தப் பயணத்தில் எங்களுடன் தொடர்ந்து பயணியுங்கள். ❤️
+
+WATCH • SHARE • SUPPORT
+
+🔔 Follow @editculture for upcoming episodes.
+
+#Sivam #SivamEpisode3 #videoediting #TamilWebSeries #SpiritualDrama KailashJourney Himalayas LordShiva TamilCinema EditCulture">
+          <div class="j-card__thumb j-card__thumb--ig">
+            <img src="public/reel/13.jpeg" alt="Vertical Reel 13" loading="lazy">
+            <span class="j-card__igNum">13</span>
+            <span class="j-card__igBadge">IG REEL</span>
+            <div class="j-card__play"><span>&#9654;</span></div>
+          </div>
+          <div class="j-card__body">
+            <p class="j-card__tag">Instagram &bull; 9:16</p>
+            <h4 class="j-card__title">🔱 சிவம் | SIVAM — EPISODE 3
+
+ஒரு கனவுக்காகத் தொடங்கிய பயணம்…
+இப்போது எதிர்பாராத தடையைச் சந்திக்கிறது! 🏔️
+
+மலைப்பாதையில் ஒரு சவால்…
+மூடுபனிக்குள் மறைந்திருக்கும் ஒரு பயணம்…
+அடுத்து என்ன நடக்கப்போகிறது?
+
+சில பயணங்கள் நம்மை இலக்கை நோக்கி அழைத்துச் செல்லும்…
+சில பயணங்கள் நம்மை நாமே உணரச் செய்யும். 🕉️
+
+🎬 SIVAM – EPISODE 3
+An Original Spiritual Drama by EDIT CULTURE
+
+இந்தப் பயணத்தில் எங்களுடன் தொடர்ந்து பயணியுங்கள். ❤️
+
+WATCH • SHARE • SUPPORT
+
+🔔 Follow @editculture for upcoming episodes.
+
+#Sivam #SivamEpisode3 #videoediting #TamilWebSeries #SpiritualDrama KailashJourney Himalayas LordShiva TamilCinema EditCulture</h4>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ========================================================================
+     PAGE 05 — CONTACT: Brand Marquee & Pure Black Split Finale
+     ======================================================================== -->
+<footer class="contact-fin" id="contact" aria-labelledby="contactTitle">
+
+  <!-- PART A: Brand Showcase Banner + Dual-Row Infinite Marquee -->
+  <section class="brands-zone" aria-label="Brands &amp; Collaborations">
+    <div class="brands-scrubber" id="brandsScrubber">
+      <div class="brands-banner" id="brandsBanner">
+        <canvas id="brandsBannerCanvas" aria-label="MANIAZHAGU — Brands and Visual Collaborations"></canvas>
+        <div class="brands-banner__copy" id="brandsBannerCopy">
+          <span class="brands-line brands-line--kicker">05 &bull; THE EDIT CULTURE</span>
+          <h2 class="brands-line brands-line--title">BRANDS &amp; VISUAL</h2>
+          <h2 class="brands-line brands-line--title">COLLABORATIONS</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee-wrap" aria-label="Partner &amp; Client Logos">
+      <div class="marquee marquee--left">
+        <div class="marquee__track" id="brandRow1"></div>
+      </div>
+      <div class="marquee marquee--right">
+        <div class="marquee__track" id="brandRow2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART B: Pure Black Split Contact Footer -->
+  <section class="contact-split">
+    <div class="contact-split__grid">
+      <!-- Left Column: Cutout Portrait with Subtle Ambient Underglow -->
+      <div class="contact-split__art">
+        <div class="contact-split__glow" aria-hidden="true"></div>
+        <video src="public/media/contact_loop.mp4" poster="public/media/contact_person.png" autoplay muted loop playsinline preload="auto" aria-label="Maniazhagu welcoming visitors"></video>
+      </div>
+
+      <!-- Right Column: Interactive Contact Details -->
+      <div class="contact-split__info">
+        <p class="contact-split__over">Let&rsquo;s Create Together</p>
+        <h2 class="contact-split__title" id="contactTitle">Get In Touch</h2>
+
+        <dl class="contact-list">
+          <div class="contact-list__item">
+            <dt>Phone / WhatsApp</dt>
+            <dd>
+              <a href="tel:+919500493032" class="contact-link">+91 95004 93032</a>
+            </dd>
+          </div>
+
+          <div class="contact-list__item">
+            <dt>Email</dt>
+            <dd>
+              <a href="mailto:Dakshinmaniya98@gmail.com" class="contact-link">Dakshinmaniya98@gmail.com</a>
+            </dd>
+          </div>
+
+          <div class="contact-list__item">
+            <dt>Location</dt>
+            <dd>
+              <span class="contact-text">Virudhunagar, Tamil Nadu</span>
+            </dd>
+          </div>
+
+          <div class="contact-list__item">
+            <dt>Socials</dt>
+            <dd class="contact-socials">
+              <a href="https://www.instagram.com/the__edit.culture?cnvx=a2U2a3JqaXNkaXFs&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" class="contact-social" aria-label="Instagram — The Edit Culture">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                <span>Instagram</span>
+              </a>
+              <a href="https://www.linkedin.com/in/maniazhagu-m-93542b1a2?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener noreferrer" class="contact-social" aria-label="LinkedIn — Maniazhagu M">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+                <span>LinkedIn</span>
+              </a>
+            </dd>
+          </div>
+        </dl>
+
+        <p class="contact-tagline">CRAFTING VISUAL STORIES THAT STAY &mdash; MANIAZHAGU | THE EDIT CULTURE</p>
+      </div>
+    </div>
+
+    <div class="contact-bar">
+      <small>&copy; 2026 MANIAZHAGU &mdash; Senior Visual Editor</small>
+      <span>7+ Years Experience &bull; Pure Craft</span>
+    </div>
+  </section>
+
+</footer>
+
+<!-- YOUTUBE / INSTAGRAM CINEMA MODAL -->
+<div class="yt-modal" id="ytModal" role="dialog" aria-modal="true" aria-labelledby="ytModalLabel">
+  <div class="yt-modal__box">
+<div class="yt-modal__bar">
+   <span class="yt-modal__label" id="ytModalLabel">Now Playing</span>
+   <div class="yt-modal__actions">
+     <a href="#" id="ytModalExt" class="yt-modal__ext" target="_blank" rel="noopener noreferrer">Open in IG &nearr;</a>
+     <button type="button" class="yt-modal__close" id="ytModalClose">Close &times;</button>
+   </div>
+ </div>
+    <div class="yt-modal__frame">
+      <iframe id="ytPlayer" src="" title="Video player"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+  <audio id="bgOomAudio" src="public/media/oom_sound.mp3" autoplay muted loop preload="auto"></audio>
+</body>
+</html>
